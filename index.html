@@ -3,72 +3,143 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#090b10" />
+  <meta name="theme-color" content="#05060a" />
   <title>Sarthak's Ultimate Assistant</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #090b10;
-      --surface: #111520;
-      --surface-2: #171c2b;
+      --bg: #05060a;
+      --glass: rgba(16, 19, 28, 0.65);
+      --glass-strong: rgba(20, 24, 36, 0.85);
+      --glass-hover: rgba(255, 255, 255, 0.06);
       --border: rgba(255, 255, 255, 0.08);
-      --text: #f1f5f9;
+      --border-bright: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #10b981;
-      --blue: #3b82f6;
-      --purple: #a855f7;
-      --orange: #f97316;
+      --subtle: #64748b;
+      --emerald: #10b981;
       --cyan: #06b6d4;
-      --radius: 16px;
+      --blue: #3b82f6;
+      --violet: #8b5cf6;
+      --amber: #f59e0b;
+      --radius: 20px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       height: 100dvh;
       display: flex;
       overflow: hidden;
+      position: relative;
     }
+
+    /* Ambient Aurora + Dot Grid Background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 26px 26px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.22;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 420px; height: 420px; background: #10b981; top: -120px; left: 10%; }
+    .orb-2 { width: 380px; height: 380px; background: #6366f1; bottom: -100px; right: 8%; animation-delay: -6s; }
+    .orb-3 { width: 300px; height: 300px; background: #06b6d4; top: 40%; left: 55%; opacity: 0.14; animation-delay: -11s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -25px) scale(1.08); }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.22); }
 
     /* Sidebar */
     .sidebar {
-      width: 270px;
-      background: #0d1017;
+      width: 268px;
+      background: rgba(9, 11, 17, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      padding: 18px 14px;
-      transition: transform 0.25s ease;
+      padding: 20px 14px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 40;
+      position: relative;
     }
+
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 6px 8px 16px;
+      gap: 12px;
+      padding: 4px 8px 18px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    .brand-icon {
-      width: 34px; height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #10b981, #06b6d4);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; color: #041014; font-size: 16px;
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #06b6d4, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #030712;
+      font-weight: 800;
+      font-size: 17px;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.35);
+      flex-shrink: 0;
     }
-    .brand-title { font-size: 14px; font-weight: 700; letter-spacing: 0.3px; }
-    .badge {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+    .brand-name { font-size: 14.5px; font-weight: 700; letter-spacing: -0.2px; }
+    .brand-sub {
       font-size: 11px;
+      color: #34d399;
       font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-left: 6px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--subtle);
+      padding: 8px 12px 6px;
+      font-weight: 700;
     }
 
     .nav-btn {
@@ -76,526 +147,753 @@
       background: transparent;
       border: 1px solid transparent;
       color: var(--muted);
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 12px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       text-align: left;
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
     }
-    .nav-btn:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+    .nav-btn svg { width: 17px; height: 17px; stroke-width: 2; flex-shrink: 0; opacity: 0.8; }
+    .nav-btn:hover { background: var(--glass-hover); color: var(--text); }
     .nav-btn.active {
-      background: rgba(255,255,255,0.08);
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.06));
       color: #fff;
-      border-color: rgba(255,255,255,0.12);
+      border-color: rgba(16, 185, 129, 0.3);
+      font-weight: 600;
     }
+    .nav-btn.active svg { color: #34d399; opacity: 1; }
+
     .sidebar-footer {
       margin-top: auto;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .key-status {
+    .key-pill {
       font-size: 12px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(255,255,255,0.04);
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
       color: var(--muted);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
-    .dot.ok { background: #10b981; box-shadow: 0 0 8px #10b981; }
-    .dot.warn { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+    .dot.ok { background: #10b981; box-shadow: 0 0 10px #10b981; }
+    .dot.warn { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; }
 
-    /* Main Area */
+    /* Main Layout */
     .main {
       flex: 1;
       display: flex;
       flex-direction: column;
       min-width: 0;
       height: 100dvh;
+      position: relative;
+      z-index: 10;
     }
+
     .topbar {
-      height: 58px;
+      height: 62px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 18px;
-      background: rgba(9, 11, 16, 0.9);
-      backdrop-filter: blur(10px);
+      padding: 0 22px;
+      background: rgba(5, 6, 10, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
     .topbar-left { display: flex; align-items: center; gap: 12px; }
     .menu-btn {
       display: none;
-      background: var(--surface-2);
+      background: var(--glass);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 36px; height: 36px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       cursor: pointer;
-      font-size: 18px;
+      align-items: center;
+      justify-content: center;
     }
-    .topbar-title { font-size: 15px; font-weight: 700; }
+    .topbar-title { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; }
     .topbar-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-btn {
-      background: var(--surface-2);
+
+    .ghost-btn {
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 7px 12px;
-      border-radius: 10px;
+      padding: 8px 13px;
+      border-radius: 11px;
       cursor: pointer;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
     }
-    .icon-btn:hover { background: #20273b; }
+    .ghost-btn:hover { background: rgba(255, 255, 255, 0.09); border-color: var(--border-bright); }
+    .ghost-btn svg { width: 14px; height: 14px; }
 
-    /* Dashboard */
+    /* Dashboard Bento Grid */
     .dashboard {
       flex: 1;
       overflow-y: auto;
-      padding: 28px 24px;
-      max-width: 960px;
+      padding: 36px 26px 40px;
+      max-width: 1020px;
       width: 100%;
       margin: 0 auto;
     }
-    .dash-header { margin-bottom: 24px; }
-    .dash-header h1 { font-size: 24px; font-weight: 800; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .dash-header p { color: var(--muted); margin-top: 6px; font-size: 14px; }
-    .cards-grid {
+    .hero { margin-bottom: 30px; }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); margin-top: 10px; font-size: 14.5px; max-width: 560px; line-height: 1.55; }
+
+    .bento-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(6, 1fr);
       gap: 16px;
     }
     .mode-card {
-      padding: 20px;
+      grid-column: span 2;
+      padding: 22px;
       border-radius: var(--radius);
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease;
       position: relative;
       overflow: hidden;
-    }
-    .mode-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.22); }
-    .mode-card.blue { background: linear-gradient(145deg, rgba(59,130,246,0.16), rgba(17,21,32,0.95)); }
-    .mode-card.green { background: linear-gradient(145deg, rgba(16,185,129,0.16), rgba(17,21,32,0.95)); }
-    .mode-card.purple { background: linear-gradient(145deg, rgba(168,85,247,0.16), rgba(17,21,32,0.95)); }
-    .mode-card.orange { background: linear-gradient(145deg, rgba(249,115,22,0.16), rgba(17,21,32,0.95)); }
-    .mode-card.cyan { background: linear-gradient(145deg, rgba(6,182,212,0.18), rgba(17,21,32,0.95)); }
-    .card-emoji { font-size: 24px; margin-bottom: 12px; display: block; }
-    .card-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
-    .card-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
-
-    /* Workspace / Chat */
-    .workspace {
-      flex: 1;
-      display: none;
+      display: flex;
       flex-direction: column;
-      min-height: 0;
+      justify-content: space-between;
+      min-height: 172px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
     }
+    .mode-card.wide { grid-column: span 3; }
+
+    .mode-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .mode-card:hover { transform: translateY(-4px); border-color: var(--border-bright); }
+    .mode-card:hover::after { opacity: 1; }
+
+    .mode-card.blue::after { background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.2), transparent 65%); }
+    .mode-card.green::after { background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.2), transparent 65%); }
+    .mode-card.purple::after { background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.22), transparent 65%); }
+    .mode-card.orange::after { background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.2), transparent 65%); }
+    .mode-card.cyan::after { background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.24), transparent 65%); }
+
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .card-icon svg { width: 20px; height: 20px; }
+    .blue .card-icon { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+    .green .card-icon { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .purple .card-icon { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
+    .orange .card-icon { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+    .cyan .card-icon { background: rgba(6, 182, 212, 0.16); color: #22d3ee; }
+
+    .card-arrow { color: var(--subtle); transition: transform 0.2s ease, color 0.2s ease; }
+    .mode-card:hover .card-arrow { transform: translate(3px, -3px); color: #fff; }
+
+    .card-title { font-size: 16.5px; font-weight: 700; letter-spacing: -0.2px; margin-bottom: 6px; }
+    .card-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* Workspace */
+    .workspace { flex: 1; display: none; flex-direction: column; min-height: 0; }
     .workspace.active { display: flex; }
 
-    /* Code Studio Bar (Mode 5) */
+    /* Studio Panel (Mode 5) */
     .studio-panel {
       display: none;
-      background: var(--surface);
+      background: rgba(13, 16, 24, 0.8);
+      backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
+      padding: 16px 22px;
     }
     .studio-panel.show { display: block; }
+    .studio-inner { max-width: 860px; margin: 0 auto; }
     .studio-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
     .studio-tab {
       padding: 7px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.03);
       color: var(--muted);
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
+      transition: all 0.16s ease;
     }
-    .studio-tab.active { background: rgba(6,182,212,0.2); color: #22d3ee; border-color: rgba(6,182,212,0.45); }
+    .studio-tab.active {
+      background: rgba(6, 182, 212, 0.16);
+      color: #22d3ee;
+      border-color: rgba(6, 182, 212, 0.42);
+    }
     .studio-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .studio-select, .studio-input {
-      background: #0b0e16;
+    .studio-select {
+      background: rgba(5, 6, 10, 0.85);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 10px;
+      padding: 8px 12px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
+      outline: none;
     }
     .studio-textarea {
       width: 100%;
       min-height: 82px;
-      max-height: 160px;
-      background: #0b0e16;
+      max-height: 165px;
+      background: rgba(5, 6, 10, 0.85);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px;
-      border-radius: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
       resize: vertical;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      outline: none;
     }
+    .studio-textarea:focus { border-color: rgba(6, 182, 212, 0.5); }
+
     .primary-btn {
       background: linear-gradient(135deg, #10b981, #06b6d4);
-      color: #041014;
+      color: #030712;
       border: none;
-      padding: 9px 16px;
-      border-radius: 10px;
+      padding: 9px 18px;
+      border-radius: 11px;
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.25);
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .primary-btn:hover { opacity: 0.92; }
+    .primary-btn:hover { opacity: 0.94; transform: translateY(-1px); }
 
-    /* Messages */
+    /* Chat Messages */
     .messages {
       flex: 1;
       overflow-y: auto;
-      padding: 18px;
+      padding: 22px 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
     }
     .msg {
-      max-width: 820px;
-      width: fit-content;
-      padding: 13px 16px;
-      border-radius: 14px;
+      padding: 14px 18px;
+      border-radius: 18px;
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.65;
       word-wrap: break-word;
+      animation: fadeUp 0.2s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .msg.user {
       align-self: flex-end;
-      background: #1d4ed8;
+      max-width: 82%;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
       color: #fff;
-      border-bottom-right-radius: 4px;
+      border-bottom-right-radius: 5px;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.22);
     }
     .msg.ai {
       align-self: flex-start;
-      background: var(--surface);
+      width: 100%;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       color: var(--text);
-      border-bottom-left-radius: 4px;
-      width: 100%;
+      border-bottom-left-radius: 5px;
     }
-    .msg pre {
-      background: #07090e;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 10px;
-      padding: 12px;
+
+    /* macOS Style Code Blocks */
+    .code-wrap {
+      background: #070910;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 11.5px;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .code-dots { display: flex; gap: 6px; align-items: center; }
+    .code-dots span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .code-dots span:nth-child(1) { background: #ef4444; }
+    .code-dots span:nth-child(2) { background: #f59e0b; }
+    .code-dots span:nth-child(3) { background: #10b981; }
+    .code-wrap pre {
+      padding: 14px;
       overflow-x: auto;
-      margin: 10px 0;
-      position: relative;
+      margin: 0;
     }
-    .msg code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px;
+    .code-wrap code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: #e2e8f0;
     }
     .inline-code {
-      background: rgba(255,255,255,0.1);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.09);
       padding: 2px 6px;
       border-radius: 6px;
+      color: #6ee7b7;
     }
     .copy-btn {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: rgba(255,255,255,0.1);
+      background: rgba(255, 255, 255, 0.08);
       color: #e2e8f0;
-      border: none;
-      padding: 4px 9px;
-      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 3px 10px;
+      border-radius: 7px;
       font-size: 11px;
       cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
     }
-    .copy-btn:hover { background: rgba(255,255,255,0.2); }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.16); }
 
+    /* Quick Chips */
     .chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       padding: 0 18px 10px;
+      max-width: 880px;
+      width: 100%;
+      margin: 0 auto;
     }
     .chip {
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.035);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
+      transition: all 0.16s ease;
     }
-    .chip:hover { color: var(--text); border-color: rgba(255,255,255,0.22); }
+    .chip:hover { color: #fff; background: rgba(255, 255, 255, 0.08); border-color: var(--border-bright); }
 
-    /* Composer */
+    /* Floating Glass Composer */
+    .composer-outer {
+      padding: 10px 18px 18px;
+      max-width: 880px;
+      width: 100%;
+      margin: 0 auto;
+    }
     .composer {
-      padding: 12px 18px 16px;
-      border-top: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--glass-strong);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-bright);
+      border-radius: 18px;
+      padding: 8px 8px 8px 16px;
       display: flex;
       gap: 10px;
       align-items: flex-end;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .composer:focus-within {
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 10px 35px rgba(16, 185, 129, 0.12);
     }
     .composer textarea {
       flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: transparent;
+      border: none;
       color: var(--text);
-      padding: 12px 14px;
-      border-radius: 14px;
+      padding: 10px 0;
       font-size: 14px;
       resize: none;
-      min-height: 46px;
+      min-height: 42px;
       max-height: 140px;
       outline: none;
+      line-height: 1.45;
     }
-    .composer textarea:focus { border-color: rgba(16,185,129,0.5); }
     .send-btn {
-      background: #10b981;
-      color: #041014;
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      color: #030712;
       border: none;
-      height: 46px;
-      padding: 0 18px;
-      border-radius: 14px;
-      font-weight: 700;
+      height: 42px;
+      width: 42px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      font-size: 14px;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .send-btn:hover { transform: scale(1.04); }
+    .send-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0;
-      background: rgba(0,0,0,0.72);
-      display: none; align-items: center; justify-content: center;
-      z-index: 100; padding: 16px;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      background: #0f131f;
+      border: 1px solid var(--border-bright);
+      border-radius: 22px;
       width: 100%;
       max-width: 440px;
-      padding: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
-    .modal h2 { font-size: 18px; margin-bottom: 8px; }
-    .modal p { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
-    .modal label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; margin-top: 12px; }
+    .modal h2 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .modal p { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.55; }
+    .modal label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; margin-top: 14px; }
     .modal input, .modal select {
       width: 100%;
-      background: #090b10;
+      background: #06080e;
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 14px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      outline: none;
     }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    .modal input:focus, .modal select:focus { border-color: rgba(16, 185, 129, 0.55); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
 
-    .overlay {
-      display: none;
-      position: fixed; inset: 0;
-      background: rgba(0,0,0,0.6);
-      z-index: 30;
-    }
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(3px); z-index: 30; }
     .overlay.show { display: block; }
 
+    @media (max-width: 900px) {
+      .mode-card, .mode-card.wide { grid-column: span 3; }
+    }
     @media (max-width: 768px) {
-      .sidebar {
-        position: fixed;
-        top: 0; left: 0; bottom: 0;
-        transform: translateX(-100%);
-      }
+      .sidebar { position: fixed; top: 0; left: 0; bottom: 0; transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
-      .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .menu-btn { display: inline-flex; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .mode-card, .mode-card.wide { grid-column: span 1; min-height: 150px; }
+      .dashboard { padding: 22px 16px; }
+      .topbar { padding: 0 14px; }
     }
   </style>
 </head>
 <body>
+  <div class="aurora">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
   <div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
 
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="brand-icon">S</div>
+      <div class="brand-logo">S</div>
       <div>
-        <div class="brand-title">Ultimate Assistant</div>
-        <span class="badge">5-in-1 PWA</span>
+        <div class="brand-name">Sarthak's AI</div>
+        <div class="brand-sub">Ultimate 5-in-1</div>
       </div>
     </div>
 
-    <button class="nav-btn active" id="nav-home" onclick="openHome()">🏠 Dashboard</button>
-    <button class="nav-btn" id="nav-coding" onclick="openMode('coding')">💻 1. Coding Assistant</button>
-    <button class="nav-btn" id="nav-study" onclick="openMode('study')">🎓 2. Study Assistant</button>
-    <button class="nav-btn" id="nav-project" onclick="openMode('project')">🔌 3. Project Builder</button>
-    <button class="nav-btn" id="nav-automation" onclick="openMode('automation')">⚙️ 4. Automation Assistant</button>
-    <button class="nav-btn" id="nav-explainer" onclick="openMode('explainer')">✨ 5. Code Explainer & Writer</button>
+    <div class="nav-section-label">Workspace</div>
+    <button class="nav-btn active" id="nav-home" onclick="openHome()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      Dashboard
+    </button>
+
+    <div class="nav-section-label">Assistants</div>
+    <button class="nav-btn" id="nav-coding" onclick="openMode('coding')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      Coding Assistant
+    </button>
+    <button class="nav-btn" id="nav-study" onclick="openMode('study')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      Study Assistant
+    </button>
+    <button class="nav-btn" id="nav-project" onclick="openMode('project')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+      Project Builder
+    </button>
+    <button class="nav-btn" id="nav-automation" onclick="openMode('automation')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Automation Assistant
+    </button>
+    <button class="nav-btn" id="nav-explainer" onclick="openMode('explainer')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+      Code Explainer & Writer
+    </button>
 
     <div class="sidebar-footer">
-      <div class="key-status" id="keyStatus">
+      <div class="key-pill">
         <span><span class="dot warn" id="keyDot"></span><span id="keyLabel">API Key Missing</span></span>
       </div>
-      <button class="icon-btn" style="width:100%" onclick="openSettings()">⚙️ API Key & Settings</button>
+      <button class="ghost-btn" style="width:100%; justify-content:center;" onclick="openSettings()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        API Key & Model
+      </button>
     </div>
   </aside>
 
   <main class="main">
     <header class="topbar">
       <div class="topbar-left">
-        <button class="menu-btn" onclick="toggleSidebar(true)">☰</button>
+        <button class="menu-btn" onclick="toggleSidebar(true)" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
         <div class="topbar-title" id="topbarTitle">Sarthak's Ultimate Assistant</div>
       </div>
       <div class="topbar-actions">
-        <button class="icon-btn" id="clearChatBtn" style="display:none" onclick="clearCurrentChat()">Clear Chat</button>
-        <button class="icon-btn" onclick="openSettings()">⚙️ Settings</button>
+        <button class="ghost-btn" id="clearChatBtn" style="display:none" onclick="clearCurrentChat()">Clear Chat</button>
+        <button class="ghost-btn" onclick="openSettings()">Settings</button>
       </div>
     </header>
 
-    <!-- Dashboard -->
     <section class="dashboard" id="dashboardView">
-      <div class="dash-header">
-        <h1>ULTIMATE ASSISTANT <span class="badge">5-in-1</span></h1>
-        <p>Choose a specialized AI workspace below. Works on Windows & Android.</p>
+      <div class="hero">
+        <div class="hero-tag">● Live Streaming Enabled • 5-in-1 Workspace</div>
+        <h1>Sarthak's Ultimate Assistant</h1>
+        <p>Pick a specialized studio below for coding, JEE & CBSE prep, ESP32 electronics, automation, or instant code explanations.</p>
       </div>
-      <div class="cards-grid">
-        <div class="mode-card blue" onclick="openMode('coding')">
-          <span class="card-emoji">💻</span>
-          <div class="card-title">1. Coding Assistant</div>
-          <div class="card-desc">Python, C++, debugging, ESP32, Arduino, and clean code solutions.</div>
+
+      <div class="bento-grid">
+        <div class="mode-card wide blue" onclick="openMode('coding')">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <svg class="card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Coding Assistant</div>
+            <div class="card-desc">Python, C++, debugging, ESP32 & Arduino with clean runnable snippets.</div>
+          </div>
         </div>
+
+        <div class="mode-card wide cyan" onclick="openMode('explainer')">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+            </div>
+            <svg class="card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Code Explainer & Writer</div>
+            <div class="card-desc">Paste any code for line-by-line Hinglish/English breakdowns or generate code in any language.</div>
+          </div>
+        </div>
+
         <div class="mode-card green" onclick="openMode('study')">
-          <span class="card-emoji">🎓</span>
-          <div class="card-title">2. Study Assistant</div>
-          <div class="card-desc">CBSE Class 11/12, JEE PCM notes, questions, revision, and exam plans.</div>
+          <div class="card-top">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <svg class="card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Study Assistant</div>
+            <div class="card-desc">CBSE Class 11/12 & JEE PCM crisp notes, questions, and revision plans.</div>
+          </div>
         </div>
+
         <div class="mode-card purple" onclick="openMode('project')">
-          <span class="card-emoji">🔌</span>
-          <div class="card-title">3. Project Builder</div>
-          <div class="card-desc">Electronics, circuits, sensors, IoT, ESP32 wiring, and prototypes.</div>
+          <div class="card-top">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+            </div>
+            <svg class="card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Project Builder</div>
+            <div class="card-desc">Electronics, circuits, sensors, IoT pinouts, and hardware prototypes.</div>
+          </div>
         </div>
+
         <div class="mode-card orange" onclick="openMode('automation')">
-          <span class="card-emoji">⚙️</span>
-          <div class="card-title">4. Automation Assistant</div>
-          <div class="card-desc">Python scripts, Windows workflows, and repetitive task automation.</div>
-        </div>
-        <div class="mode-card cyan" onclick="openMode('explainer')">
-          <span class="card-emoji">✨</span>
-          <div class="card-title">5. Code Explainer & Writer</div>
-          <div class="card-desc">Paste any code for line-by-line explanation (English/Hinglish) or generate code in any language.</div>
+          <div class="card-top">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <svg class="card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Automation Assistant</div>
+            <div class="card-desc">Python scripts, Windows workflows, and repetitive task automation.</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Chat Workspace -->
     <section class="workspace" id="workspaceView">
-      <!-- Dedicated Studio Panel for Mode 5 -->
       <div class="studio-panel" id="studioPanel">
-        <div class="studio-tabs">
-          <button class="studio-tab active" id="tabExplain" onclick="setStudioTab('explain')">📖 Explain Code</button>
-          <button class="studio-tab" id="tabWrite" onclick="setStudioTab('write')">✍️ Write Code</button>
-        </div>
-
-        <div id="explainControls">
-          <div class="studio-controls">
-            <select class="studio-select" id="explainDepth">
-              <option value="Line-by-Line">Line-by-Line Explanation</option>
-              <option value="Simple Beginner">Simple / Beginner Friendly</option>
-              <option value="Bug Check & Optimize">Bug Check & Optimize</option>
-            </select>
-            <select class="studio-select" id="explainLang">
-              <option value="Hinglish">Explain in Hinglish</option>
-              <option value="English">Explain in English</option>
-            </select>
+        <div class="studio-inner">
+          <div class="studio-tabs">
+            <button class="studio-tab active" id="tabExplain" onclick="setStudioTab('explain')">Explain Code</button>
+            <button class="studio-tab" id="tabWrite" onclick="setStudioTab('write')">Write Code</button>
           </div>
-          <textarea class="studio-textarea" id="explainInput" placeholder="Paste any code here (Python, C++, JS, Arduino, etc.)..."></textarea>
-          <button class="primary-btn" onclick="runStudioExplain()">Explain This Code</button>
-        </div>
 
-        <div id="writeControls" style="display:none">
-          <div class="studio-controls">
-            <select class="studio-select" id="writeLanguage">
-              <option value="Python">Python</option>
-              <option value="C++">C++</option>
-              <option value="C / Arduino (ESP32)">C / Arduino (ESP32)</option>
-              <option value="JavaScript">JavaScript</option>
-              <option value="HTML + CSS + JS">HTML + CSS + JS</option>
-              <option value="Java">Java</option>
-              <option value="SQL">SQL</option>
-            </select>
+          <div id="explainControls">
+            <div class="studio-controls">
+              <select class="studio-select" id="explainDepth">
+                <option value="Line-by-Line">Line-by-Line Explanation</option>
+                <option value="Simple Beginner">Simple / Beginner Friendly</option>
+                <option value="Bug Check & Optimize">Bug Check & Optimize</option>
+              </select>
+              <select class="studio-select" id="explainLang">
+                <option value="Hinglish">Explain in Hinglish</option>
+                <option value="English">Explain in English</option>
+              </select>
+            </div>
+            <textarea class="studio-textarea" id="explainInput" placeholder="Paste any code here (Python, C++, JS, Arduino, etc.)..."></textarea>
+            <button class="primary-btn" onclick="runStudioExplain()">Explain This Code</button>
           </div>
-          <textarea class="studio-textarea" id="writeInput" placeholder="Describe what code you want written..."></textarea>
-          <button class="primary-btn" onclick="runStudioWrite()">Generate Code</button>
+
+          <div id="writeControls" style="display:none">
+            <div class="studio-controls">
+              <select class="studio-select" id="writeLanguage">
+                <option value="Python">Python</option>
+                <option value="C++">C++</option>
+                <option value="C / Arduino (ESP32)">C / Arduino (ESP32)</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="HTML + CSS + JS">HTML + CSS + JS</option>
+                <option value="Java">Java</option>
+                <option value="SQL">SQL</option>
+              </select>
+            </div>
+            <textarea class="studio-textarea" id="writeInput" placeholder="Describe what code you want written..."></textarea>
+            <button class="primary-btn" onclick="runStudioWrite()">Generate Code</button>
+          </div>
         </div>
       </div>
 
       <div class="messages" id="messages"></div>
       <div class="chips" id="chips"></div>
 
-      <div class="composer">
-        <textarea id="promptInput" rows="1" placeholder="Type your message..." onkeydown="handleKey(event)"></textarea>
-        <button class="send-btn" id="sendBtn" onclick="sendMessage()">Send</button>
+      <div class="composer-outer">
+        <div class="composer">
+          <textarea id="promptInput" rows="1" placeholder="Ask anything..." onkeydown="handleKey(event)"></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()" aria-label="Send">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Settings Modal -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
-      <h2>⚙️ Assistant Settings</h2>
-      <p>Your Gemini API key is stored <strong>only on this device</strong> (localStorage) and never sent anywhere except Google's Gemini API.</p>
-      <label for="apiKeyInput">Gemini API Key (from aistudio.google.com)</label>
+      <h2>Assistant Settings</h2>
+      <p>Your Gemini API key stays <strong>only on this device</strong>. Live streaming and smart model fallback are built in.</p>
+      <label for="apiKeyInput">Gemini API Key (aistudio.google.com)</label>
       <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
       <label for="modelSelect">Gemini Model</label>
       <select id="modelSelect">
-        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fast & Recommended)</option>
-        <option value="gemini-3.8-flash">gemini-3.8-flash (Advanced Reasoning)</option>
-        <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fastest & Recommended)</option>
+        <option value="gemini-3.8-flash">gemini-3.8-flash (Smarter, auto-falls back if busy)</option>
       </select>
       <div class="modal-actions">
-        <button class="icon-btn" onclick="closeSettings()">Cancel</button>
+        <button class="ghost-btn" onclick="closeSettings()">Cancel</button>
         <button class="primary-btn" onclick="saveSettings()">Save Settings</button>
       </div>
     </div>
   </div>
 
   <script>
+    const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+    const ALLOWED_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+
     const MODES = {
       coding: {
-        title: "1. Coding Assistant",
-        system: "You are Sarthak's Coding Assistant. Help with Python, C++, ESP32, Arduino, and debugging. Give clean, working code with clear explanations.",
+        title: "Coding Assistant",
+        system: "You are Sarthak's Coding Assistant. Give fast, direct, clean working code (Python, C++, ESP32, Arduino) with concise bullet explanations. Avoid fluff.",
         chips: ["Write a Python script for file sorting", "Fix my ESP32 servo code", "Explain Python dictionaries with examples"]
       },
       study: {
-        title: "2. Study Assistant",
-        system: "You are Sarthak's Study Assistant for CBSE Class 11/12 (PCM + CS) and JEE preparation. Provide concise notes, step-by-step solutions, and revision plans.",
+        title: "Study Assistant",
+        system: "You are Sarthak's Study Assistant for CBSE Class 11/12 (PCM + CS) and JEE. Give crisp, high-yield bullet notes, key formulas, and step-by-step solutions without unnecessary filler.",
         chips: ["Make short notes on GOC", "Give 5 JEE practice questions on Kinematics", "Create a 7-day Physics revision plan"]
       },
       project: {
-        title: "3. Project Builder",
-        system: "You are Sarthak's Electronics & IoT Project Builder. Help design circuits, pinouts, ESP32/Arduino wiring, sensors, and prototypes step by step.",
+        title: "Project Builder",
+        system: "You are Sarthak's Electronics & IoT Project Builder. Give clear pinout tables, wiring steps, component lists, and working ESP32/Arduino code concisely.",
         chips: ["ESP32 + Servo + I2C LCD wiring guide", "Suggest a Class 11 IoT robotics project", "How to power MG996R servo safely"]
       },
       automation: {
-        title: "4. Automation Assistant",
-        system: "You are Sarthak's Automation Assistant. Build Python scripts, Windows batch/PowerShell automations, and productivity workflows.",
+        title: "Automation Assistant",
+        system: "You are Sarthak's Automation Assistant. Provide ready-to-run Python scripts, Windows batch/PowerShell commands, and short setup steps.",
         chips: ["Auto-organize Downloads folder in Python", "Windows script to clear temp files", "Automate study timetable reminders"]
       },
       explainer: {
-        title: "5. Code Explainer & Writer",
-        system: "You are an expert Code Explainer & Writer. When explaining code, be crystal clear and follow the user's requested depth and language (English or Hinglish). When writing code, output clean, well-commented, runnable code.",
+        title: "Code Explainer & Writer",
+        system: "You are an expert Code Explainer & Writer. Explain code clearly in the requested depth and language (Hinglish or English). When writing code, output clean, commented, runnable code directly.",
         chips: ["Explain how recursion works in Python", "Write a binary search function in C++", "Convert Python loop to list comprehension"]
       }
     };
@@ -604,12 +902,19 @@
     let isLoading = false;
 
     function getApiKey() { return localStorage.getItem('ua_gemini_key') || ''; }
-    function getModel() { return localStorage.getItem('ua_gemini_model') || 'gemini-2.5-flash'; }
+    function getModel() {
+      const saved = localStorage.getItem('ua_gemini_model');
+      if (!saved || !ALLOWED_MODELS.includes(saved)) {
+        localStorage.setItem('ua_gemini_model', DEFAULT_MODEL);
+        return DEFAULT_MODEL;
+      }
+      return saved;
+    }
 
     function updateKeyStatus() {
       const hasKey = Boolean(getApiKey().trim());
       document.getElementById('keyDot').className = 'dot ' + (hasKey ? 'ok' : 'warn');
-      document.getElementById('keyLabel').textContent = hasKey ? 'API Key Saved' : 'API Key Missing';
+      document.getElementById('keyLabel').textContent = hasKey ? 'API Key Connected' : 'API Key Missing';
     }
 
     function toggleSidebar(open) {
@@ -623,9 +928,7 @@
       document.getElementById('settingsModal').classList.add('open');
       toggleSidebar(false);
     }
-    function closeSettings() {
-      document.getElementById('settingsModal').classList.remove('open');
-    }
+    function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
     function saveSettings() {
       const key = document.getElementById('apiKeyInput').value.trim();
       const model = document.getElementById('modelSelect').value;
@@ -658,7 +961,7 @@
       document.getElementById('topbarTitle').textContent = cfg.title;
       document.getElementById('dashboardView').style.display = 'none';
       document.getElementById('workspaceView').classList.add('active');
-      document.getElementById('clearChatBtn').style.display = 'inline-block';
+      document.getElementById('clearChatBtn').style.display = 'inline-flex';
       document.getElementById('studioPanel').classList.toggle('show', modeKey === 'explainer');
       renderChips(cfg.chips);
       renderHistory();
@@ -696,7 +999,7 @@
       catch { return []; }
     }
     function saveHistory(mode, arr) {
-      localStorage.setItem('ua_hist_' + mode, JSON.stringify(arr.slice(-30)));
+      localStorage.setItem('ua_hist_' + mode, JSON.stringify(arr.slice(-20)));
     }
     function clearCurrentChat() {
       if (!currentMode) return;
@@ -724,7 +1027,8 @@
       let html = escapeHtml(text);
       html = html.replace(/```([a-zA-Z0-9+#_-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
         const id = 'code_' + Math.random().toString(36).slice(2, 9);
-        return `<pre><button class="copy-btn" onclick="copyCode('${id}', this)">Copy</button><code id="${id}">${code}</code></pre>`;
+        const label = lang || 'code';
+        return `<div class="code-wrap"><div class="code-head"><div class="code-dots"><span></span><span></span><span></span><span style="width:auto;height:auto;background:none;margin-left:6px;">${label}</span></div><button class="copy-btn" onclick="copyCode('${id}', this)">Copy</button></div><pre><code id="${id}">${code}</code></pre></div>`;
       });
       html = html.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
       html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
@@ -748,7 +1052,7 @@
       if (hist.length === 0) {
         const welcome = document.createElement('div');
         welcome.className = 'msg ai';
-        welcome.innerHTML = `<strong>${MODES[currentMode].title}</strong> is ready. Ask anything below!`;
+        welcome.innerHTML = `<strong>${MODES[currentMode].title}</strong> is ready. Type a prompt below or tap a quick starter.`;
         box.appendChild(welcome);
         return;
       }
@@ -768,6 +1072,58 @@
       }
     }
 
+    async function streamFromGemini(model, apiKey, contents, systemText, liveDiv, box) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemText }] },
+          contents
+        })
+      });
+
+      if (!res.ok) {
+        let msg = `HTTP ${res.status}`;
+        try {
+          const errData = await res.json();
+          msg = errData?.error?.message || msg;
+        } catch {}
+        const err = new Error(msg);
+        err.status = res.status;
+        throw err;
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let buffer = '';
+      let fullText = '';
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop() || '';
+
+        for (const line of lines) {
+          if (!line.startsWith('data: ')) continue;
+          const jsonStr = line.slice(6).trim();
+          if (!jsonStr || jsonStr === '[DONE]') continue;
+          try {
+            const parsed = JSON.parse(jsonStr);
+            const chunk = parsed?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            if (chunk) {
+              fullText += chunk;
+              liveDiv.innerHTML = formatMarkdown(fullText);
+              box.scrollTop = box.scrollHeight;
+            }
+          } catch {}
+        }
+      }
+      return fullText || 'No response received.';
+    }
+
     async function sendMessage(overrideText) {
       if (isLoading || !currentMode) return;
       const input = document.getElementById('promptInput');
@@ -775,10 +1131,7 @@
       if (!text) return;
 
       const apiKey = getApiKey().trim();
-      if (!apiKey) {
-        openSettings();
-        return;
-      }
+      if (!apiKey) { openSettings(); return; }
 
       if (overrideText === undefined) input.value = '';
       const hist = getHistory(currentMode);
@@ -790,38 +1143,34 @@
       document.getElementById('sendBtn').disabled = true;
 
       const box = document.getElementById('messages');
-      const loadingDiv = document.createElement('div');
-      loadingDiv.className = 'msg ai';
-      loadingDiv.textContent = 'Thinking...';
-      box.appendChild(loadingDiv);
+      const liveDiv = document.createElement('div');
+      liveDiv.className = 'msg ai';
+      liveDiv.textContent = 'Generating...';
+      box.appendChild(liveDiv);
       box.scrollTop = box.scrollHeight;
 
+      const contents = hist.slice(-8).map(m => ({
+        role: m.role === 'user' ? 'user' : 'model',
+        parts: [{ text: m.text }]
+      }));
+
       try {
-        const model = getModel();
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const contents = hist.slice(-12).map(m => ({
-          role: m.role === 'user' ? 'user' : 'model',
-          parts: [{ text: m.text }]
-        }));
-
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            system_instruction: { parts: [{ text: MODES[currentMode].system }] },
-            contents
-          })
-        });
-
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        let model = getModel();
+        let reply = '';
+        try {
+          reply = await streamFromGemini(model, apiKey, contents, MODES[currentMode].system, liveDiv, box);
+        } catch (firstErr) {
+          if (model !== DEFAULT_MODEL) {
+            liveDiv.textContent = 'Primary model busy, switching to fast lite model...';
+            reply = await streamFromGemini(DEFAULT_MODEL, apiKey, contents, MODES[currentMode].system, liveDiv, box);
+          } else {
+            throw firstErr;
+          }
         }
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'No response received.';
         hist.push({ role: 'model', text: reply });
         saveHistory(currentMode, hist);
       } catch (err) {
-        hist.push({ role: 'model', text: `Error: ${err.message}\n\nPlease check your Gemini API key in Settings (⚙️).` });
+        hist.push({ role: 'model', text: `Error: ${err.message}\n\nPlease check your Gemini API key in Settings.` });
         saveHistory(currentMode, hist);
       } finally {
         isLoading = false;
@@ -830,13 +1179,13 @@
       }
     }
 
-    // Register Service Worker for PWA install
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
+    getModel();
     updateKeyStatus();
   </script>
 </body>
